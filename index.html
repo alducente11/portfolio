@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 90vh;
+    background: radial-gradient(circle at top, #000000, #020617);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* PROFILE IMAGE */
+.ai-circle {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #1e293b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255,255,255,0.25);
+}
+
+.ai-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* HERO TEXT */
+.hero h1 {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar a {
+    text-decoration: none;
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 600;
+    padding-bottom: 6px;
+}
+
+.navbar a.active {
+    color: #2563eb;
+    border-bottom: 2px solid #2563eb;
+}
+
+/* ABOUT */
+.about {
+    max-width: 700px;
+    margin: 80px auto 40px auto;
+    padding: 0 20px;
+}
+
+.about-title {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 40px;
+}
+
+.about-text {
+    line-height: 1.7;
+}
+
+.highlight {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+/* EDUCATION */
+.education {
+    max-width: 700px;
+    margin: 40px auto 100px auto;
+    padding: 30px 25px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+/* CONTACT */
+.contact {
+    max-width: 700px;
+    margin: 100px auto;
+    padding: 40px 30px;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+.contact-title {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 40px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+
+.contact-form textarea {
+    resize: none;
+    height: 120px;
+}
+
+.contact-form button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    float: right;
+}
+
+.contact-footer {
+    margin-top: 60px;
+    text-align: center;
+    color: #2563eb;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .hero h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <div class="ai-circle">
+            <img src="mj.jpg" alt="Mark Joshua Alducente">
+        </div>
+        <h1>Mark Joshua Alducente</h1>
+    </div>
+</section>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#home" class="active">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#education">EDUCATION</a>
+    <a href="#contact">CONTACT</a>
+</nav>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="about-title">ABOUT</h2>
+    <div class="about-text">
+        <p>
+            <span class="highlight">Hello! I'm Mark Joshua Alducente.</span>
+            I specialize in creating intuitive UI/UX experiences and analyzing data
+            to uncover meaningful insights.
+        </p>
+        <p>
+            <span class="bold">Expertise:</span>
+            HTML, C++, C, C#, Java, JavaScript, Python
+        </p>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+    <h2 class="about-title">EDUCATION</h2>
+    <p><span class="bold">BS Information Technology</span></p>
+    <p>University of Cebu, 2022 - Present</p>
+    <p><span class="bold">Senior High School Diploma</span></p>
+    <p>Tejero National High School, 2021 - 2022 Marjor: ICT</p>
+    <p><span class="bold">High School Diploma</span></p>
+    <p>Tejero National High School, 2017 - 2020 Major: ICT</p>
+    <p><span class="bold">Elementary Diploma</span></p>
+    <p>Tejero Elementary School, 2010 - 2016</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="contact-title">CONTACT</h2>
+    <form class="contact-form">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message" required></textarea>
+        <button type="submit">SEND</button>
+    </form>
+    <div class="contact-footer">
+        joshuaalducente9@gmail.com
+    </div>
+</section>
+
+<!-- ACTIVE NAV SCRIPT -->
+<script>
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".navbar a");
+
+/* Highlight on CLICK */
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+    });
+});
+
+/* Highlight on SCROLL */
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        const sectionHeight = section.offsetHeight;
+
+        if (window.scrollY >= sectionTop &&
+            window.scrollY < sectionTop + sectionHeight) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    /* Handle last section (CONTACT) */
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
+        current = sections[sections.length - 1].id;
+    }
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -71,11 +71,12 @@ body {
     color: #6b7280;
     font-weight: 600;
     padding-bottom: 6px;
+    text-transform: uppercase;
 }
 
 .navbar a.active {
     color: #2563eb;
-    border-bottom: 2px solid #2563eb;
+    border-bottom: 3px solid #2563eb;
 }
 
 /* ABOUT */
@@ -211,7 +212,7 @@ body {
     <p><span class="bold">BS Information Technology</span></p>
     <p>University of Cebu, 2022 - Present</p>
     <p><span class="bold">Senior High School Diploma</span></p>
-    <p>Tejero National High School, 2021 - 2022 Marjor: ICT</p>
+    <p>Tejero National High School, 2021 - 2022 Major: ICT</p>
     <p><span class="bold">High School Diploma</span></p>
     <p>Tejero National High School, 2017 - 2020 Major: ICT</p>
     <p><span class="bold">Elementary Diploma</span></p>
@@ -221,7 +222,7 @@ body {
 <!-- CONTACT -->
 <section class="contact" id="contact">
     <h2 class="contact-title">CONTACT</h2>
-    <form class="contact-form">
+    <form class="contact-form" onsubmit="return false;">
         <input type="text" placeholder="Name" required>
         <input type="email" placeholder="Email" required>
         <textarea placeholder="Message" required></textarea>
@@ -237,7 +238,6 @@ body {
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".navbar a");
 
-/* Highlight on CLICK */
 navLinks.forEach(link => {
     link.addEventListener("click", () => {
         navLinks.forEach(l => l.classList.remove("active"));
@@ -245,7 +245,6 @@ navLinks.forEach(link => {
     });
 });
 
-/* Highlight on SCROLL */
 window.addEventListener("scroll", () => {
     let current = "";
 
@@ -259,7 +258,6 @@ window.addEventListener("scroll", () => {
         }
     });
 
-    /* Handle last section (CONTACT) */
     if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
         current = sections[sections.length - 1].id;
     }
@@ -271,6 +269,15 @@ window.addEventListener("scroll", () => {
         }
     });
 });
+</script>
+
+<!-- FLOWISE CHATBOT -->
+<script type="module">
+    import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
+    Chatbot.init({
+        chatflowid: "893d2621-858b-4071-a0ba-bde829c668a7",
+        apiHost: "https://flowise-production-a617.up.railway.app",
+    })
 </script>
 
 </body>
